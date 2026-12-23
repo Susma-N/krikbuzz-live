@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist-server/
+data/
+.env
+.env.local
+.env*.local
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+tsconfig.tsbuildinfo

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0b0d10;
+  --bg-surface: #12161c;
+  --bg-surface-2: #181d25;
+  --bg-elevated: #202733;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent-lime: #c8ff00;
+  --accent-lime-hover: #d8ff4d;
+  --accent-lime-dim: rgba(200, 255, 0, 0.12);
+  --signal-live: #ff3b5c;
+  --signal-six: #00e5ff;
+  --signal-extra: #ffb020;
+  --text-primary: #f4f6f8;
+  --text-secondary: #9aa4b2;
+  --text-muted: #687382;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle athletic stadium grid aura */
+.stadium-bg {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(200, 255, 0, 0.11), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 10%, rgba(0, 229, 255, 0.06), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+/* Animations */
+@keyframes ball-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flash-lime {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 255, 0, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(200, 255, 0, 0);
+  }
+}
+
+@keyframes flash-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 59, 92, 0);
+  }
+}
+
+@keyframes flash-cyan {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(0, 229, 255, 0);
+  }
+}
+
+.animate-ball-pop {
+  animation: ball-pop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-flash-four {
+  animation: flash-lime 0.8s ease-out;
+}
+
+.animate-flash-wicket {
+  animation: flash-red 0.9s ease-out;
+}
+
+.animate-flash-six {
+  animation: flash-cyan 0.9s ease-out;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+
+/* Sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 255, 0, 0.45);
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
